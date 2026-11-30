@@ -1,0 +1,14 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!src/**
+!assets/icon.png
+!assets/status-bar.png
+!native/bin/**
+!docs/PUBLISHING.md
+!docs/DEVELOPMENT.md
+!docs/VERIFICATION.md
+!PLAN.md
+!assets/awake-icons.ttf

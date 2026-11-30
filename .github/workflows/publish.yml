@@ -1,0 +1,45 @@
+name: Publish approved release
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_identity:
+        description: 'Verified Marketplace publisher and extension ID (for example purkayasta.awake)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    environment: marketplace
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Validate confirmed identity
+        env:
+          CONFIRMED_ID: ${{ inputs.confirm_identity }}
+        run: |
+          node -e 'const p=require("./package.json"); if(process.env.CONFIRMED_ID !== p.publisher+"."+p.name) throw Error("Publisher/ID confirmation does not match manifest")'
+      - name: Download the CI artifact for this exact revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.sha }}
+          RELEASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          run_id=$(gh run list --workflow ci.yml --branch "$RELEASE_BRANCH" --event push --commit "$RELEASE_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run_id" && test "$run_id" != null
+          gh run download "$run_id" --name awake-vsix --dir artifacts
+      - name: Check release metadata
+        run: node scripts/verify-package.js --metadata-only
+      - name: Publish the reviewed VSIX with short-lived credentials
+        run: npx --no-install vsce publish --packagePath artifacts/awake.vsix --oidc

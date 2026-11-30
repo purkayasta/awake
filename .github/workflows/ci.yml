@@ -1,0 +1,91 @@
+name: Check and package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - name: Install isolated VS Code for smoke test
+        if: runner.os == 'Linux'
+        run: |
+          curl --fail --location --retry 3 https://update.code.visualstudio.com/1.95.3/linux-x64/stable --output "$RUNNER_TEMP/vscode.tar.gz"
+          mkdir -p "$RUNNER_TEMP/vscode"
+          tar -xzf "$RUNNER_TEMP/vscode.tar.gz" -C "$RUNNER_TEMP/vscode" --strip-components=1
+      - name: Extension-host smoke test
+        if: runner.os == 'Linux'
+        run: xvfb-run -a node scripts/test-host.js
+        env:
+          VSCODE_EXECUTABLE: ${{ runner.temp }}/vscode/bin/code
+  windows-helper:
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - name: Build helper with MSVC
+        shell: pwsh
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $devcmd = Join-Path $installation 'Common7\Tools\VsDevCmd.bat'
+          cmd /c "`"$devcmd`" -arch=$env:TARGET_ARCH -host_arch=x64 && powershell -NoProfile -File scripts/build-windows.ps1"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Windows power-request smoke test
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        run: ./scripts/test-windows.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: helper-${{ matrix.arch }}
+          path: native/bin/${{ matrix.arch }}/awake-helper.exe
+          if-no-files-found: error
+  package:
+    needs: [checks, windows-helper]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: helper-x64
+          path: native/bin/x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: helper-arm64
+          path: native/bin/arm64
+      - name: Validate binaries and package review artifact
+        run: |
+          mkdir -p artifacts
+          node scripts/verify-package.js --require-binaries
+          if node -e 'process.exit(require("./package.json").repository?.url ? 0 : 1)'; then
+            npx --no-install vsce package --no-dependencies --out artifacts/awake.vsix
+          else
+            npx --no-install vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links --out artifacts/awake.vsix
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: awake-vsix
+          path: artifacts/awake.vsix
+          if-no-files-found: error
