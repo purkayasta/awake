@@ -24,6 +24,7 @@
 
 - Use `12936435+purkayasta@users.noreply.github.com` for both author and committer email with per-command Git overrides; preserve global settings.
 - Do not use force options or force pushes.
-- CI may run automatically on pushes and pull requests. Marketplace publishing must remain manual through `publish.yml`'s `workflow_dispatch`, using the successful default-branch push artifact for the exact revision.
-- Do not publish a Marketplace release without explicit user authorization. Follow `docs/PUBLISHING.md`; verify identity, trusted publishing and platform release gates first.
+- Work on `development`; `main` is the release branch. CI runs automatically on pushes and pull requests.
+- The user authorized automatic Marketplace publishing after successful push CI on `main`. `publish.yml` must use that run's artifact and exact source revision; never publish from development, pull requests, failed CI or another repository.
+- Follow `docs/PUBLISHING.md`; verify identity, trusted publishing and platform release gates before merging release changes to `main`.
 - Keep the Marketplace README concise; developer and verification details belong in `docs/`.

@@ -31,7 +31,7 @@
 
 - Provisional display name Awake; package awake; ID purkayasta.awake. Publisher ownership and official Marketplace availability are unverified release blockers; do not silently rename.
 - Deliver VSIX, README, screenshots, MIT license, changelog, troubleshooting and publishing instructions. Only runtime files/assets/docs in VSIX.
-- Manually triggered GitHub Actions release with Marketplace Trusted Publishing/OIDC; no long-lived publishing token. Build and review VSIX before explicitly authorized publication. Configure trust for the exact repository/workflow and verify listing after release.
+- Work on development; automatically publish after successful main push CI with Marketplace Trusted Publishing/OIDC, using the exact CI artifact. No long-lived publishing token. Configure trust for the exact repository/workflow and verify listing after release. This supersedes the earlier manual-release choice.
 - Store this plan before implementation. Fresh-context handoff: read PLAN.md, inspect current files and validation status, then continue implementation.
 
 ## Accepted limits and exclusions

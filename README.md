@@ -1,3 +1,5 @@
+![Awake icon](assets/icon.png)
+
 # Awake
 
 Keep your computer awake. Let the screen lock. Let your work continue.
