@@ -7,7 +7,7 @@ const { getOIDCCredential } = require(require.resolve('@vscode/vsce/out/oidc'));
 
 test('publishing tool sends the versioned Marketplace OIDC contract', async () => {
   let exchanged = false;
-  const credential = await getOIDCCredential('purkayasta', {
+  const credential = await getOIDCCredential(require('../package.json').publisher, {
     environment: { GITHUB_ACTIONS: 'true', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://github.invalid/token', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'test-request' },
     /** @param {string} url @param {{method: string, headers: Record<string, string>, body?: string}} request */
     async request(url, request) {
