@@ -33,3 +33,5 @@ The preview emits explicit warnings and is **not a complete Windows release**. `
 
 
 See [verification and release gates](VERIFICATION.md) for test results and pending platform checks.
+
+The scoped `@vscode/vsce` override pins `minimatch` 11.0.1 to address [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). Remove it when VSCE accepts a patched version upstream. Validate dependency changes with `npm audit`, `npm run check`, `npm test` and VSIX packaging.

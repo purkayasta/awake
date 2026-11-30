@@ -17,9 +17,10 @@ Recorded 2026-11-30 on macOS ARM64, Node.js 26.12.1, VS Code CLI 1.148.0. Source
 | Locked-screen / Linux desktop / Windows hardware tests | Not run; manual release gate |
 | Full release packaging guard | Correctly refuses packaging without real Windows binaries |
 | Marketplace publisher/name availability | Unverified |
-| Requested audits | Not run; awaiting user confirmation |
+| npm dependency audit | Authorized and run: 5 findings before updates (2 high, 3 moderate); 0 after dependency updates and a scoped minimatch override |
+| Full source audits | Not run; awaiting user confirmation |
 
-The local preview VSIX excludes Windows helpers and is not a complete cross-platform release. The published package must contain both actual compiled PE architectures. No security audit, dependency vulnerability audit, or whole-repository audit has been performed.
+The local preview VSIX excludes Windows helpers and is not a complete cross-platform release. The published package must contain both actual compiled PE architectures. The user authorized the npm dependency audit; it reports zero known vulnerabilities after the updates. No full security or whole-repository audit has been performed.
 
 Source budget at implementation: four JavaScript runtime files, approximately 24 KB total; 67 lines of C; zero runtime npm dependencies. These are source/package-size facts, not measurements of runtime CPU or memory. The icon is original geometric artwork. No native binary size is claimed before compilation.
 
@@ -27,7 +28,7 @@ Source budget at implementation: four JavaScript runtime files, approximately 24
 - Node test runner covers helper lifecycle, bounded IPC frames, Windows CRLF readiness and in-memory shared-window coordination.
 - Real socket tests skip only when the OS sandbox denies socket creation. CI must execute them; a skip in CI is a failure.
 - Windows helper builds and Windows smoke checks require Windows/MSVC.
-- Security, Ponytail and Cloudflare audits are deferred until the user's confirmation.
+- Full Security, Ponytail and Cloudflare audits remain deferred. The focused npm dependency audit was separately authorized and completed.
 
 ## Manual platform matrix — required before public release
 
