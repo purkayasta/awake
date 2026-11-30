@@ -18,7 +18,7 @@
 - `npm run test:host` needs desktop VS Code. CI runs it on Linux with an isolated VS Code installation and Xvfb.
 - CI builds Windows x64/ARM64 helpers and packages the universal VSIX. A local preview missing helpers is not a Windows release.
 - Record checks honestly: skipped tests, configured CI and manual hardware checks are distinct from passing results. Do not claim resource measurements without evidence.
-- Full Security, Ponytail and Cloudflare audits remain deferred until the user explicitly authorizes that phase.
+- The source Security and Ponytail reviews were previously authorized and are recorded in `docs/AUDIT.md`. Full isolated security validation remains incomplete; the Cloudflare skill was unavailable. Release preparation does not imply completion of these gates.
 
 ## Git and publishing
 

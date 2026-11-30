@@ -49,3 +49,11 @@
 ## Icon revision
 
 The user rejected the coffee-cup Marketplace logo and selected a simple power symbol with a subtle awake cue. Replace the cup with a pale power ring, amber stem and small sunrise rays on navy. Use standard Markdown image syntax in README; no HTML tags. The user subsequently requested the matching status-bar power icon as well; use a small single-glyph font, with theme-native colors.
+
+## Release preparation — 2026-11-30
+
+0.1.0 remains unpublished. Local checks and the installed-package macOS host suite pass. Successful baseline hosted CI covers Windows/macOS/Linux checks, Linux host execution, both Windows helper builds and x64 request cleanup. The local helpers match that CI artifact; the current candidate still needs its own CI. Locked-screen/hardware validation, runtime measurements, remaining security work and Marketplace identity/trust remain open. See docs/VERIFICATION.md for evidence and docs/PUBLISHING.md for the release checklist. No release gate is waived by preparing the local VSIX.
+
+## Requested follow-up: closed-lid operation
+
+The user requested closed-lid support during release preparation. General cross-platform lid-sleep prevention is not implemented: macOS idle assertions and Windows system-required requests do not override lid sleep; Linux requires separate handling and desktop validation. Keep this request open rather than claim support. Supported macOS external-display operation is documented in docs/DEVELOPMENT.md. Elevation, permanent policy changes and disabling locking remain excluded unless the user explicitly revises those requirements.

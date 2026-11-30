@@ -1,6 +1,6 @@
 # Publishing Awake
 
-Work on `development`. Merge reviewed release changes into `main`; successful main CI triggers Marketplace publishing automatically. This replaces the earlier manual-release setup. The new trigger takes effect after `publish.yml` is merged into `main`.
+Work on `development`. Merge reviewed release changes into `main`; successful main CI triggers Marketplace publishing automatically. This replaces the earlier manual-release setup. The trigger takes effect after `publish.yml` is merged into `main`; merging a release can therefore publish automatically.
 
 Local packages live in ignored `artifacts/`: `awake-preview.vsix` for previews and `awake.vsix` for complete release candidates. No Marketplace publication has been performed yet.
 
@@ -8,7 +8,7 @@ Local packages live in ignored `artifacts/`: `awake-preview.vsix` for previews a
 
 1. Confirm publisher ownership and availability of `purkayasta.awake` in the [Marketplace publisher portal](https://marketplace.visualstudio.com/manage). The identity is still provisional; do not silently rename it.
 2. Complete the manual platform checks and authorized audits in [VERIFICATION.md](VERIFICATION.md) before merging the first release.
-3. The GitHub `marketplace` environment accepts deployments from `main` only. It has no required reviewers, so release jobs can run automatically.
+3. Verified on 2026-11-30: the GitHub `marketplace` environment has a single `main` branch deployment policy and no required-reviewer rule, so release jobs can run automatically.
 4. Configure Marketplace Trusted Publishing for repository `purkayasta/awake`, workflow `publish.yml`, environment `marketplace`. It uses short-lived OIDC credentials, not a stored publishing token. See [official instructions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
 
 The public [repository](https://github.com/purkayasta/awake) and its About description are configured. Marketplace trust and identity have not been verified.
@@ -24,3 +24,18 @@ The public [repository](https://github.com/purkayasta/awake) and its About descr
 Development pushes, pull requests, failed CI and tags do not publish. No GitHub Release is created automatically. The workflow needs `actions: read` to download the artifact and `id-token: write` for Marketplace authentication.
 
 CI rewrites README links and images using the manifest's repository metadata. The native Windows helper is not code-signed by this workflow; Marketplace publication is not Authenticode signing.
+
+## 0.1.0 release preparation — 2026-11-30
+
+The local candidate, installed-package host test and host test of the final extracted VSIX pass; all 24 Node tests pass outside the socket-restricted sandbox. The refreshed `npm audit --omit=optional` reports zero vulnerabilities. Both packaged helpers match the successful baseline CI artifact. See [VERIFICATION.md](VERIFICATION.md) for revision scope and evidence.
+
+Keep version `0.1.0` marked unreleased until publication. No version bump is needed for this first, unpublished release. Do not merge into `main` until these gates are closed:
+
+- [ ] Resolve the requested closed-lid feature scope before release; current backends do not provide a general lid-sleep override.
+- [ ] Successful CI for the final reviewed development revision and artifact inspection.
+- [ ] Manual platform matrix, including locked-screen behavior with a meaningful idle-sleep configuration, Windows ARM64, GNOME/KDE and Windows Modern Standby.
+- [ ] Resource measurements and remaining security validation, including Windows cross-user pipe isolation.
+- [ ] Confirm ownership of publisher `purkayasta` and availability of extension ID `purkayasta.awake` in the Marketplace portal.
+- [ ] Verify Marketplace-side OIDC trust for this repository, workflow and environment.
+
+After those checks, merge the reviewed release to `main`, watch that revision's CI and automatic publish job, and verify a clean Marketplace installation. Record the resulting run, artifact/version and listing evidence here. No merge, push or publication was performed during this local preparation.

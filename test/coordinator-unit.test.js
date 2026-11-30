@@ -146,3 +146,49 @@ test('concurrent windows replace a dead owner with one coordinator', async t => 
   assert.equal(a.state.phase, 'off');
   assert.equal(b.state.phase, 'off');
 });
+
+test('pending handshakes count toward the connection limit and close with the host', async t => {
+  const { Coordinator, readOwner, network } = loadCoordinator();
+  const a = new Coordinator(randomUUID(), () => { throw new Error('Must remain Off'); }, () => {});
+  /** @type {Duplex[]} */
+  const clients = [];
+  t.after(async () => {
+    for (const client of clients) client.destroy();
+    await a.dispose();
+    fs.rmSync(a.root, { recursive: true, force: true });
+  });
+  await a.start();
+  const owner = readOwner(a.directory);
+  assert.ok(owner);
+  for (let n = 0; n < 128; n++) clients.push(network.createConnection(owner.endpoint));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(clients.filter(client => !client.destroyed).length, 127, 'the owner plus pending handshakes must stay within 128 connections');
+  await a.dispose();
+  assert.ok(clients.every(client => client.destroyed), 'shutdown must close unauthenticated sockets too');
+});
+
+test('disposing during the first state response cannot retain a connection', async t => {
+  const { Coordinator, network } = loadCoordinator();
+  /** @type {Duplex | undefined} */
+  let peer;
+  let hello = false;
+  const server = network.createServer(socket => {
+    peer = socket;
+    socket.on('data', () => { hello = true; });
+  });
+  server.listen('delayed-state', () => {});
+  /** @type {import('../src/power').State[]} */
+  const states = [];
+  const a = new Coordinator(randomUUID(), () => { throw new Error('Must remain Off'); }, state => states.push(state));
+  t.after(async () => { peer?.destroy(); await a.dispose(); server.close(() => {}); });
+  const attaching = a.attach({ pid: process.pid, token: 'a'.repeat(64), endpoint: 'delayed-state' });
+  a.connecting = attaching;
+  await until(() => hello);
+  const disposing = a.dispose();
+  peer?.write(JSON.stringify({ type: 'state', phase: 'off', enabled: false }) + '\n');
+  await assert.rejects(attaching, /connection closed/);
+  await disposing;
+  assert.equal(a.socket, undefined);
+  assert.equal(states.length, 0, 'disposed windows must not receive state callbacks');
+  assert.equal(peer?.destroyed, true);
+});
