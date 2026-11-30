@@ -30,7 +30,7 @@ jobs:
         if: runner.os == 'Linux'
         run: xvfb-run -a node scripts/test-host.js
         env:
-          VSCODE_EXECUTABLE: ${{ runner.temp }}/vscode/bin/code
+          VSCODE_EXECUTABLE: ${{ runner.temp }}/vscode/code
   windows-helper:
     strategy:
       matrix:
