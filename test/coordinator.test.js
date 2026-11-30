@@ -79,6 +79,7 @@ test('owner crash is recovered and a surviving On session is restored', async t 
   await b.wait(m => m.type === 'ready');
   b.child.send({ type: 'command', command: 'set', enabled: true, id: 1 });
   await b.wait(m => m.state?.phase === 'on');
+  await b.wait(m => m.type === 'done' && m.id === 1);
   b.messages.length = 0;
   a.child.kill('SIGKILL');
   await b.wait(m => m.state?.phase === 'on');
