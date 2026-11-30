@@ -2,6 +2,7 @@
 
 ## 0.1.0 — unreleased
 
+- Update vsce for the current Marketplace OIDC contract and attach the published VSIX to an automatic GitHub Release.
 - Shared, default-Off status-bar toggle across VS Code windows in one profile.
 - System sleep inhibition on macOS, Windows, and systemd/logind Linux desktops.
 - Native Windows helper; no JavaScript build step or runtime npm dependencies.

@@ -1,5 +1,11 @@
 # Verification and release gates
 
+## Publishing follow-up — 2026-11-30
+
+Main [publish run 46523321732](https://github.com/purkayasta/awake/actions/runs/46523321732) failed during Marketplace OIDC exchange: vsce 4.0.0 omitted the required API version. The development fix pins vsce 4.1.0 and adds a mocked HTTP regression check for the versioned exchange. `npm run check` and all 28 Node tests passed locally outside the socket-restricted sandbox, with no skips. Dependency installation reported zero vulnerabilities.
+
+The workflow now creates a GitHub Release with the same CI VSIX only after Marketplace publishing succeeds. Mocked CLI tests cover revision selection, draft/upload/publication ordering, reruns and upload failure. Live OIDC authentication, GitHub Release creation and asset download remain unverified; no publication or release was performed locally. Earlier candidate/hardware evidence below retains its original scope.
+
 ## Current release candidate — 0.1.0, 2026-11-30
 
 Prepared locally on `development`, based on `0b9ea0a9f348193a21e0f37108adbed32916fe87` with the source-review fixes and documentation updates. This candidate is not published and its current changes have not run in hosted CI. Local environment: macOS ARM64, Node.js 26.12.1, VS Code 1.148.0.
