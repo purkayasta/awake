@@ -6,7 +6,7 @@ Local packages live in ignored `artifacts/`: `awake-preview.vsix` for previews a
 
 ## First-release setup
 
-1. Confirm publisher ownership and availability of `purkayasta.awake` in the [Marketplace publisher portal](https://marketplace.visualstudio.com/manage). The identity is still provisional; do not silently rename it.
+1. Confirm publisher ownership and availability of `pritompurkayasta.awake` in the [Marketplace publisher portal](https://marketplace.visualstudio.com/manage).
 2. Complete the manual platform checks and authorized audits in [VERIFICATION.md](VERIFICATION.md) before merging the first release.
 3. Verified on 2026-11-30: the GitHub `marketplace` environment has a single `main` branch deployment policy and no required-reviewer rule, so release jobs can run automatically.
 4. Configure Marketplace Trusted Publishing for repository `purkayasta/awake`, workflow `publish.yml`, environment `marketplace`. It uses short-lived OIDC credentials, not a stored publishing token. See [official instructions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
@@ -38,7 +38,7 @@ Keep version `0.1.0` marked unreleased until publication. No version bump is nee
 - [ ] Successful CI for the final reviewed development revision and artifact inspection.
 - [ ] Manual platform matrix, including locked-screen behavior with a meaningful idle-sleep configuration, Windows ARM64, GNOME/KDE and Windows Modern Standby.
 - [ ] Resource measurements and remaining security validation, including Windows cross-user pipe isolation.
-- [ ] Confirm ownership of publisher `purkayasta` and availability of extension ID `purkayasta.awake` in the Marketplace portal.
+- [ ] Confirm ownership of publisher `pritompurkayasta` and availability of extension ID `pritompurkayasta.awake` in the Marketplace portal.
 - [ ] Verify Marketplace-side OIDC trust for this repository, workflow and environment.
 
 After those checks, merge the reviewed release to `main`, watch that revision's CI and automatic publish job, and verify a clean Marketplace installation. Record the resulting run, artifact/version and listing evidence here. No merge, push or publication was performed during this local preparation.

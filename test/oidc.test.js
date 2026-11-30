@@ -17,7 +17,7 @@ test('publishing tool sends the versioned Marketplace OIDC contract', async () =
       }
       assert.equal(url, 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1');
       assert.equal(request.headers.Authorization, 'FederatedToken test-jwt');
-      assert.deepEqual(JSON.parse(request.body || '{}'), { publisherName: 'purkayasta' });
+      assert.deepEqual(JSON.parse(request.body || '{}'), { publisherName: 'pritompurkayasta' });
       exchanged = true;
       return { statusCode: 200, readBody: async () => JSON.stringify({ credential: 'test-session' }) };
     }

@@ -3,7 +3,7 @@
   "displayName": "Awake",
   "description": "One shared toggle to keep your computer awake. Let the screen lock; let your work continue.",
   "version": "0.1.0",
-  "publisher": "purkayasta",
+  "publisher": "pritompurkayasta",
   "repository": {
     "type": "git",
     "url": "https://github.com/purkayasta/awake.git"
