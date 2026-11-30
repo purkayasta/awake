@@ -63,6 +63,8 @@ class Host {
     this.closing = false;
     /** @type {Set<import('node:net').Socket>} */
     this.clients = new Set();
+    /** @type {Set<import('node:net').Socket>} */
+    this.connections = new Set();
     this.queue = Promise.resolve();
     this.power = new PowerController(invocation, state => {
       log(`Power: ${state.phase}${state.error ? `: ${state.error}` : ''}`);
@@ -83,12 +85,13 @@ class Host {
   }
   /** @param {import('node:net').Socket} socket */
   accept(socket) {
-    if (this.closing || this.clients.size >= 128) { socket.destroy(); return; }
+    if (this.closing || this.connections.size >= 128) { socket.destroy(); return; }
+    this.connections.add(socket);
     let authorized = false;
     let outstanding = 0;
     const authTimeout = setTimeout(() => socket.destroy(), 3000);
     socket.on('error', () => {});
-    socket.once('close', () => { clearTimeout(authTimeout); this.clients.delete(socket); });
+    socket.once('close', () => { clearTimeout(authTimeout); this.clients.delete(socket); this.connections.delete(socket); });
     readMessages(socket, message => {
       if (!message || typeof message !== 'object') { socket.destroy(); return; }
       if (!authorized) {
@@ -124,7 +127,7 @@ class Host {
   }
   async close() {
     this.closing = true;
-    for (const client of this.clients) client.destroy();
+    for (const socket of this.connections) socket.destroy();
     const closed = new Promise(resolve => this.server.close(() => resolve(undefined)));
     await this.queue;
     await this.power.set(false);
@@ -223,6 +226,7 @@ class Coordinator {
         send(socket, { type: 'hello', token: owner.token, resume: this.resume });
       });
       readMessages(socket, message => {
+        if (this.disposed) { socket.destroy(); return; }
         if (message?.type === 'state' && ['off', 'starting', 'on', 'stopping', 'error'].includes(message.phase) &&
             typeof message.enabled === 'boolean' && (message.error === undefined || typeof message.error === 'string')) {
           if (!connected) { connected = true; clearTimeout(timeout); this.socket = socket; resolve(undefined); }

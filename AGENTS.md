@@ -18,12 +18,13 @@
 - `npm run test:host` needs desktop VS Code. CI runs it on Linux with an isolated VS Code installation and Xvfb.
 - CI builds Windows x64/ARM64 helpers and packages the universal VSIX. A local preview missing helpers is not a Windows release.
 - Record checks honestly: skipped tests, configured CI and manual hardware checks are distinct from passing results. Do not claim resource measurements without evidence.
-- Full Security, Ponytail and Cloudflare audits remain deferred until the user explicitly authorizes that phase.
+- The source Security and Ponytail reviews were previously authorized and are recorded in `docs/AUDIT.md`. Full isolated security validation remains incomplete; the Cloudflare skill was unavailable. Release preparation does not imply completion of these gates.
 
 ## Git and publishing
 
 - Use `12936435+purkayasta@users.noreply.github.com` for both author and committer email with per-command Git overrides; preserve global settings.
 - Do not use force options or force pushes.
-- CI may run automatically on pushes and pull requests. Marketplace publishing must remain manual through `publish.yml`'s `workflow_dispatch`, using the successful default-branch push artifact for the exact revision.
-- Do not publish a Marketplace release without explicit user authorization. Follow `docs/PUBLISHING.md`; verify identity, trusted publishing and platform release gates first.
+- Work on `development`; `main` is the release branch. CI runs automatically on pushes and pull requests.
+- The user authorized automatic Marketplace publishing after successful push CI on `main`. `publish.yml` must use that run's artifact and exact source revision; never publish from development, pull requests, failed CI or another repository.
+- Follow `docs/PUBLISHING.md`; verify identity, trusted publishing and platform release gates before merging release changes to `main`.
 - Keep the Marketplace README concise; developer and verification details belong in `docs/`.

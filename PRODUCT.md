@@ -24,4 +24,10 @@ Provisional name Awake; minimal power-symbol logo with a subtle sunrise cue on n
 
 ## Evidence
 
-No measured performance or real-platform verification claims may be invented. Audits are deferred until the user's explicit confirmation after implementation.
+No measured performance or real-platform verification claims may be invented. The user authorized audits on 2026-11-30; see docs/AUDIT.md and docs/VERIFICATION.md for completed source work and remaining gates.
+
+## Release status
+
+0.1.0 is an unpublished release candidate. Local checks and installed-package macOS host tests pass; baseline cross-platform CI passed. Final-revision CI, manual hardware checks, resource measurements, remaining security validation and Marketplace identity/trust remain release gates. See docs/PUBLISHING.md for the checklist.
+
+Closed-lid operation was requested but is not a supported override in 0.1.0. The OS controls lid sleep; see docs/DEVELOPMENT.md for the macOS external-display setup and platform boundaries.

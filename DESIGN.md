@@ -8,3 +8,5 @@ The agreed visual direction is a small utility that belongs in VS Code, with a d
 - Marketplace icon: 256×256, navy #142333, pale #e9f4ff power ring and amber #f8bf61 stem with three small sunrise rays. Source assets/icon.svg; rendered assets/icon.png.
 - README status image: illustrative preview, labeled as such; never represented as a screenshot of an executed extension host.
 - No extra panels, onboarding, notifications on successful toggles, webview or settings surface.
+
+Presentation strings are covered by automated tests. Visual appearance, keyboard interaction and accessible announcements remain manual release checks; the README image remains an illustration.

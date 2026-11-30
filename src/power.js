@@ -126,17 +126,15 @@ class PowerController {
     if (!enabled && this.state.phase === 'off') return;
     this.update({ phase: enabled ? 'starting' : 'stopping', enabled });
     try {
+      // A failed stop must not allow a second backend to start.
+      await this.helper?.stop();
+      this.helper = undefined;
       if (enabled) {
-        // A failed stop must not allow a second backend to start.
-        await this.helper?.stop();
-        this.helper = undefined;
         this.helper = await launch(this.getInvocation(), error => {
           this.update({ phase: 'error', enabled: false, error: error.message });
         });
         this.update({ phase: 'on', enabled: true });
       } else {
-        await this.helper?.stop();
-        this.helper = undefined;
         this.update({ phase: 'off', enabled: false });
       }
     } catch (error) {

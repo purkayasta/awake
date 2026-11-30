@@ -1,31 +1,41 @@
 # Publishing Awake
 
-Local packages are written to `artifacts/`: `awake-preview.vsix` for previews and `awake.vsix` for complete release candidates. The directory is ignored by version control.
+Work on `development`. Merge reviewed release changes into `main`; successful main CI triggers Marketplace publishing automatically. This replaces the earlier manual-release setup. The trigger takes effect after `publish.yml` is merged into `main`; merging a release can therefore publish automatically.
 
-No publication has been performed. The name Awake, package `awake`, and ID `purkayasta.awake` are provisional. Earlier official Marketplace searches were inconclusive; absence from search is not proof of availability.
+Local packages live in ignored `artifacts/`: `awake-preview.vsix` for previews and `awake.vsix` for complete release candidates. No Marketplace publication has been performed yet.
 
-## Before the first release
+## First-release setup
 
-1. In the [official Marketplace publisher portal](https://marketplace.visualstudio.com/manage), confirm ownership/availability of the publisher and the extension identity. Do not silently change the agreed identity.
-2. Use the public [purkayasta/awake repository](https://github.com/purkayasta/awake). The manifest points to its source, issues and README. Set the repository About description to: **One shared toggle to keep your computer awake. Let the screen lock; let your work continue.**
-3. Complete the platform checks in VERIFICATION.md and the user-authorized audits. Review the source of both helpers and the exact VSIX contents. Update VERIFICATION.md and CHANGELOG.
-4. The GitHub `marketplace` environment is configured to require approval from `purkayasta` and accept deployments from `main` only. The workflow can be started and approved by the same owner. Keep these rules when changing release access; protect the default branch and workflows as appropriate.
-5. Add a Marketplace Trusted Publishing policy for the exact repository owner, repository, workflow `publish.yml`, and environment `marketplace`. This uses short-lived OIDC credentials rather than a repository PAT. See [official instructions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
-6. Bump the version for subsequent releases and push to the default branch. **Check and package** must finish successfully for that push. Download and install its `awake-vsix` artifact for review before publishing. Review both embedded PE architectures and confirm that no development files/secrets ship.
+1. Confirm publisher ownership and availability of `purkayasta.awake` in the [Marketplace publisher portal](https://marketplace.visualstudio.com/manage). The identity is still provisional; do not silently rename it.
+2. Complete the manual platform checks and authorized audits in [VERIFICATION.md](VERIFICATION.md) before merging the first release.
+3. Verified on 2026-11-30: the GitHub `marketplace` environment has a single `main` branch deployment policy and no required-reviewer rule, so release jobs can run automatically.
+4. Configure Marketplace Trusted Publishing for repository `purkayasta/awake`, workflow `publish.yml`, environment `marketplace`. It uses short-lived OIDC credentials, not a stored publishing token. See [official instructions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
 
-## Release
+The public [repository](https://github.com/purkayasta/awake) and its About description are configured. Marketplace trust and identity have not been verified.
 
-1. Open the repository's **Actions** tab and select **Publish approved release**.
-2. Click **Run workflow**, select the default branch, and enter the verified extension ID (`purkayasta.awake` if unchanged).
-3. Approve the `marketplace` environment deployment when required reviewers are configured.
-4. The workflow checks the identity, downloads the successful default-branch push CI artifact for the exact source revision, checks release metadata and publishes that VSIX to the Marketplace using short-lived OIDC credentials.
+## Release flow
 
-Pushes, pull requests and tags never trigger this workflow. CI only checks and packages; publishing requires the manual action above. GitHub Releases are not created automatically either.
+1. Make changes on `development`, update CHANGELOG and bump `package.json` and the lockfile version when releasing a new version.
+2. Let **Check and package** pass and review its `awake-vsix` artifact. It contains both Windows architectures.
+3. Merge into `main`. CI runs again on the merged revision.
+4. **Publish main release** runs only after successful main push CI from this repository. It checks out that exact revision and publishes that run's VSIX without rebuilding it. An already published version is skipped.
+5. Verify the Marketplace listing, README, icon and installation after publication.
 
-CI rewrites README links/images to the real repository once repository metadata is set. Before that, CI creates only a review artifact with local links; the publish job rejects missing release metadata.
+Development pushes, pull requests, failed CI and tags do not publish. No GitHub Release is created automatically. The workflow needs `actions: read` to download the artifact and `id-token: write` for Marketplace authentication.
 
-It does not rebuild a different artifact during publication. No push, tag, or pull request automatically publishes. The workflow needs `actions: read` to fetch the artifact and `id-token: write` only in the environment-gated publish job.
+CI rewrites README links and images using the manifest's repository metadata. The native Windows helper is not code-signed by this workflow; Marketplace publication is not Authenticode signing.
 
-After publishing, verify the official listing, version, icon, README, platform requirements and installation in VS Code. Record the published version in CHANGELOG.md. Subsequent updates use a new version and the same review flow.
+## 0.1.0 release preparation — 2026-11-30
 
-The native executable is not code-signed by this repository's workflow. Record any signing requirement from the intended distribution environment; never claim Microsoft Marketplace publication is Authenticode signing of the helper.
+The local candidate, installed-package host test and host test of the final extracted VSIX pass; all 24 Node tests pass outside the socket-restricted sandbox. The refreshed `npm audit --omit=optional` reports zero vulnerabilities. Both packaged helpers match the successful baseline CI artifact. See [VERIFICATION.md](VERIFICATION.md) for revision scope and evidence.
+
+Keep version `0.1.0` marked unreleased until publication. No version bump is needed for this first, unpublished release. Do not merge into `main` until these gates are closed:
+
+- [ ] Resolve the requested closed-lid feature scope before release; current backends do not provide a general lid-sleep override.
+- [ ] Successful CI for the final reviewed development revision and artifact inspection.
+- [ ] Manual platform matrix, including locked-screen behavior with a meaningful idle-sleep configuration, Windows ARM64, GNOME/KDE and Windows Modern Standby.
+- [ ] Resource measurements and remaining security validation, including Windows cross-user pipe isolation.
+- [ ] Confirm ownership of publisher `purkayasta` and availability of extension ID `purkayasta.awake` in the Marketplace portal.
+- [ ] Verify Marketplace-side OIDC trust for this repository, workflow and environment.
+
+After those checks, merge the reviewed release to `main`, watch that revision's CI and automatic publish job, and verify a clean Marketplace installation. Record the resulting run, artifact/version and listing evidence here. No merge, push or publication was performed during this local preparation.

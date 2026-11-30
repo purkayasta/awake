@@ -1,33 +1,59 @@
 # Verification and release gates
 
-## Local implementation checks
+## Current release candidate — 0.1.0, 2026-11-30
 
-Recorded 2026-11-30 on macOS ARM64, Node.js 26.12.1, VS Code CLI 1.148.0. Source is tracked in the public `purkayasta/awake` GitHub repository; see GitHub Actions for revision-specific hosted results. Do not interpret configured CI as an executed cross-platform result.
+Prepared locally on `development`, based on `0b9ea0a9f348193a21e0f37108adbed32916fe87` with the source-review fixes and documentation updates. This candidate is not published and its current changes have not run in hosted CI. Local environment: macOS ARM64, Node.js 26.12.1, VS Code 1.148.0.
 
-| Command/check | Local outcome |
+| Check | Latest evidence |
 | --- | --- |
-| `npm run check` | Passed; strict JSDoc/checkJs with no output generation |
-| `npm test` | 20 tests: 20 passed, 0 skipped, 0 failed (rerun with local socket access) |
-| In-memory coordinator tests | Passed: shared state, rapid toggles, joining On session, orderly handover, rejected unauthenticated connection, concurrent stale-owner replacement |
-| Real multi-process integration | All three tests passed after filesystem/network restrictions were removed; earlier sandbox runs skipped them |
-| macOS native smoke test | Passed: own caffeinate PID held PreventUserIdleSystemSleep and disappeared after stop |
-| Helper lifecycle tests | Passed: startup failure, unexpected exit, forced stop and five-second startup-timeout cleanup |
-| Extension-host smoke test | Blocked: CLI exited without the suite completion marker, alongside an Electron codesign/task inspection error. The runner correctly rejects this as incomplete, rather than calling exit code zero a pass |
-| Windows helper builds/tests | Not run; Windows/MSVC CI is supplied but has not executed |
-| Locked-screen / Linux desktop / Windows hardware tests | Not run; manual release gate |
-| Full release packaging guard | Correctly refuses packaging without real Windows binaries |
-| Marketplace publisher/name availability | Unverified |
-| Requested audits | Not run; awaiting user confirmation |
+| `npm run check` | Passed |
+| `npm test` outside the socket-restricted sandbox | 24 passed, 0 failed, 0 skipped |
+| `npm run test:host` against installed `purkayasta.awake-0.1.0` | Passed in an isolated desktop profile; actual default Off, commands, macOS enable/disable assertions, helper failure clearing On, and explicit retry |
+| Packaged VSIX host test | Passed against the extracted candidate in an isolated desktop profile; the final README-only repack has identical runtime/helper bytes |
+| Host presentation | Text/tooltip functions checked; actual status-bar appearance and accessibility still need visual/manual checks |
+| macOS native helper | Real idle-system-sleep assertion acquired and released; no locked-screen duration claim |
+| `npm audit --omit=optional` | Refreshed: 0 vulnerabilities reported; not a source security clearance |
+| `npm run package` | Passed; universal `artifacts/awake.vsix`, 15 archive entries, both Windows architectures, developer documents excluded |
+| Final packaging prepublish tests | 24 passed, 0 failed, 0 skipped outside the sandbox |
+| Local Windows helper provenance | Both files match the downloaded VSIX from successful baseline CI byte for byte; hashes below |
+| Locked-screen and hardware matrix | Pending; no user-confirmed result recorded |
+| Runtime CPU, memory and activation | Not measured |
+| Marketplace publisher ownership/name and OIDC trust | Unverified; blocks release |
 
-The local preview VSIX excludes Windows helpers and is not a complete cross-platform release. The published package must contain both actual compiled PE architectures. No security audit, dependency vulnerability audit, or whole-repository audit has been performed.
+The installed-package host test used `AWAKE_EXTENSION_PATH` pointing to the installed extension directory. The runner requires a completion marker as well as a successful process exit. Earlier local host attempts did not complete; the successful installed-package run supersedes that local blocker. It does not replace hosted testing of the current candidate or a visual UI check.
 
-Source budget at implementation: four JavaScript runtime files, approximately 24 KB total; 67 lines of C; zero runtime npm dependencies. These are source/package-size facts, not measurements of runtime CPU or memory. The icon is original geometric artwork. No native binary size is claimed before compilation.
+An inspection of the user's active session showed a caffeinate idle-system-sleep assertion and no display-sleep assertion; that observation alone does not establish extension ownership. `pmset -g custom` reported AC system sleep `0` (disabled) and display sleep 10 minutes. Remaining awake while locked on this configuration cannot prove Awake prevented idle sleep. No power settings were changed.
 
-- JavaScript is checked with JSDoc/checkJs/noEmit; no transpilation or bundle.
-- Node test runner covers helper lifecycle, bounded IPC frames, Windows CRLF readiness and in-memory shared-window coordination.
-- Real socket tests skip only when the OS sandbox denies socket creation. CI must execute them; a skip in CI is a failure.
-- Windows helper builds and Windows smoke checks require Windows/MSVC.
-- Security, Ponytail and Cloudflare audits are deferred until the user's confirmation.
+Local artifact: `artifacts/awake.vsix`; its SHA-256 is recorded in `artifacts/awake.vsix.sha256`. The archive has 15 entries; its manifest and all runtime/helper bytes were compared with local source.
+
+## Verified hosted baseline
+
+[Check and package run 46514584683](https://github.com/purkayasta/awake/actions/runs/46514584683) succeeded for `0b9ea0a9f348193a21e0f37108adbed32916fe87` on `development`. Job and step results were inspected on 2026-11-30:
+
+- JavaScript checks/tests passed on Ubuntu, macOS Intel and Windows.
+- The Linux desktop extension-host smoke step passed.
+- MSVC built x64 and ARM64 helpers. Windows x64 smoke checks verified request acquisition, removal after stdin EOF and removal after termination. ARM64 execution was skipped by design; its successful build is not a hardware test.
+- Universal VSIX packaging passed.
+
+Local helper SHA-256 values match that run's `awake-vsix` artifact:
+
+| Architecture | SHA-256 |
+| --- | --- |
+| x64 | `e2519af7462b73976336bd9a7281ed00618130758b18cf64bdf2648e0fb65ec6` |
+| ARM64 | `484dada52585b51a300df23d5209f3a1793b708edde9f34ef6f3ce17f61125cc` |
+
+The native source is unchanged from that baseline. This establishes artifact correspondence, not signing or independent binary authentication. Current source fixes, tests and workflow changes still need their own successful CI run before release. Publication must use the exact successful main-push run's artifact, never this local package or the older baseline artifact.
+
+## Closed-lid request
+
+General closed-lid sleep prevention remains unimplemented and unverified; see [platform boundaries](DEVELOPMENT.md#closed-lid-use). Mac external-display operation depends on the OS and hardware setup. Add separate docked/undocked, AC/battery and lock checks before claiming support; the current idle-sleep tests do not establish lid behavior.
+
+## Remaining release gates
+
+- Run CI for the final reviewed source, then successful main-push CI for publication.
+- Complete the manual matrix below, including Windows ARM64 execution, Windows ACL isolation, Modern Standby and Linux GNOME/KDE.
+- Record runtime measurements and finish the outstanding security validation described in [AUDIT.md](AUDIT.md).
+- Verify publisher ownership, extension identity and Marketplace Trusted Publishing. The GitHub `marketplace` environment was inspected: its sole deployment branch policy is `main`, with no required-reviewer rule. Marketplace-side trust remains unverified.
 
 ## Manual platform matrix — required before public release
 
@@ -50,12 +76,10 @@ Measure first activation, Off idle, On idle and recovery separately, with a warm
 
 Acceptance: no periodic input or application polling, no backend while Off, one backend per On session, bounded cleanup and no hidden service. Publish measured numbers only after recording the method and platform.
 
-## Requested audits — pending confirmation
+## Authorized audits — status
 
-Do not run these until the user explicitly authorizes the post-implementation audit phase:
+The source review and its fixes are recorded in [AUDIT.md](AUDIT.md). Full isolated Security validation remains incomplete. The Cloudflare audit skill was unavailable and has not run. The refreshed dependency advisory result is separate from source security validation. No new full audit was performed during release preparation.
 
-- Security Audit skill: whole source, IPC, native memory/handle lifecycle, packaging and release workflow.
-- Ponytail Audit skill: whole-source correctness, lifecycle races, test gaps, overhead and unnecessary code.
-- Installed Cloudflare audit skill: discover the actual installed skill and follow its source instructions; do not assume its identity or claim it has executed.
+## Earlier evidence
 
-After authorization, record scope/revision, findings and fixes, rerun affected checks, and update this document. Real-platform checks remain separate evidence.
+The initial implementation had 20 passing tests; source-review regressions brought this to 23 and the packaged-host runner regression to 24. Earlier sandbox runs skipped three socket tests, and early host runs exited without their completion marker. These were incomplete results, not passes. Latest results and revision scope are recorded above.
