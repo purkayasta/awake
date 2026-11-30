@@ -19,9 +19,12 @@ The public [repository](https://github.com/purkayasta/awake) and its About descr
 2. Let **Check and package** pass and review its `awake-vsix` artifact. It contains both Windows architectures.
 3. Merge into `main`. CI runs again on the merged revision.
 4. **Publish main release** runs only after successful main push CI from this repository. It checks out that exact revision and publishes that run's VSIX without rebuilding it. An already published version is skipped.
-5. Verify the Marketplace listing, README, icon and installation after publication.
+5. After Marketplace publishing succeeds, the same job creates GitHub Release `v<version>` at the exact CI revision, attaches that run's `awake.vsix`, and publishes the release with generated notes. A new release stays in draft until upload succeeds. Reruns finish missing uploads and skip existing assets without replacing them.
+6. Verify the Marketplace listing, README, icon, GitHub Release download and installation after publication.
 
-Development pushes, pull requests, failed CI and tags do not publish. No GitHub Release is created automatically. The workflow needs `actions: read` to download the artifact and `id-token: write` for Marketplace authentication.
+Development pushes, pull requests, failed CI and tags do not publish. Failed Marketplace publishing also prevents GitHub Release creation. The workflow needs `actions: read` to download the artifact, `id-token: write` for Marketplace authentication, and job-scoped `contents: write` to create the release/tag and upload the VSIX.
+
+The first main publication attempt ([run 46523321732](https://github.com/purkayasta/awake/actions/runs/46523321732)) failed during OIDC exchange because vsce 4.0.0 omitted the Marketplace API version. The development fix pins vsce 4.1.0, whose exchange includes `api-version=7.2-preview.1`; live authentication still needs a successful main publish run.
 
 CI rewrites README links and images using the manifest's repository metadata. The native Windows helper is not code-signed by this workflow; Marketplace publication is not Authenticode signing.
 

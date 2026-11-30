@@ -15,7 +15,7 @@ jobs:
     environment: marketplace
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
       actions: read
     steps:
@@ -38,3 +38,9 @@ jobs:
         run: node scripts/verify-package.js --metadata-only
       - name: Publish the CI VSIX with short-lived credentials
         run: npx --no-install vsce publish --packagePath artifacts/awake.vsix --oidc --skip-duplicate
+      - name: Create GitHub Release with the published VSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: node scripts/github-release.js
