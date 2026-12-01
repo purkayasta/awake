@@ -11,18 +11,18 @@ let coordinator;
 function presentation(state) {
   const labels = { off: 'Off', starting: 'Starting…', on: 'On', stopping: 'Stopping…', error: 'Error' };
   return {
-    text: `$(awake-power) Awake: ${state.phase === 'on' ? 'On' : 'Off'}`,
+    text: `$(awake-power) Code Awake: ${state.phase === 'on' ? 'On' : 'Off'}`,
     tooltip: state.phase === 'error'
-      ? `Sleep prevention is unavailable. ${state.error || ''}\nClick to retry; run Awake: Show Logs for details.`
+      ? `Sleep prevention is unavailable. ${state.error || ''}\nClick to retry; run Code Awake: Show Logs for details.`
       : `${state.phase === 'on' ? 'System sleep prevention is enabled. The display may turn off and lock.' : 'System sleep prevention is ' + labels[state.phase].toLowerCase() + '.'}\nShared across windows in this VS Code profile. Click to ${state.enabled ? 'disable' : 'enable'}.`
   };
 }
 
 /** @param {import('vscode').ExtensionContext} context */
 async function activate(context) {
-  const output = vscode.window.createOutputChannel('Awake', { log: true });
+  const output = vscode.window.createOutputChannel('Code Awake', { log: true });
   const status = vscode.window.createStatusBarItem('awake.status', vscode.StatusBarAlignment.Right, 10);
-  status.name = 'Awake';
+  status.name = 'Code Awake';
   status.command = 'awake.toggle';
   let lastError = '';
   /** @param {import('./power').State} state */
@@ -30,11 +30,11 @@ async function activate(context) {
     const view = presentation(state);
     status.text = view.text;
     status.tooltip = view.tooltip;
-    status.accessibilityInformation = { label: `Awake ${state.phase}. ${state.enabled ? 'Disable' : 'Enable'} system sleep prevention.`, role: 'button' };
+    status.accessibilityInformation = { label: `Code Awake ${state.phase}. ${state.enabled ? 'Disable' : 'Enable'} system sleep prevention.`, role: 'button' };
     if (state.phase === 'error' && state.error && state.error !== lastError) {
       lastError = state.error;
       output.error(state.error);
-      void vscode.window.showErrorMessage(`Awake: ${state.error}`, 'Show Logs').then(action => { if (action) output.show(); });
+      void vscode.window.showErrorMessage(`Code Awake: ${state.error}`, 'Show Logs').then(action => { if (action) output.show(); });
     } else if (state.phase !== 'error') lastError = '';
   }
   render({ phase: 'off', enabled: false });

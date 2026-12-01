@@ -1,6 +1,6 @@
 {
   "name": "awake",
-  "displayName": "Awake",
+  "displayName": "Code Awake",
   "description": "One shared toggle to keep your computer awake. Let the screen lock; let your work continue.",
   "version": "0.1.0",
   "publisher": "pritompurkayasta",
@@ -51,27 +51,27 @@
       {
         "command": "awake.toggle",
         "title": "Toggle",
-        "category": "Awake"
+        "category": "Code Awake"
       },
       {
         "command": "awake.enable",
         "title": "Enable",
-        "category": "Awake"
+        "category": "Code Awake"
       },
       {
         "command": "awake.disable",
         "title": "Disable",
-        "category": "Awake"
+        "category": "Code Awake"
       },
       {
         "command": "awake.showLogs",
         "title": "Show Logs",
-        "category": "Awake"
+        "category": "Code Awake"
       }
     ],
     "icons": {
       "awake-power": {
-        "description": "Awake power symbol with sunrise rays",
+        "description": "Code Awake power symbol with sunrise rays",
         "default": {
           "fontPath": "./assets/awake-icons.ttf",
           "fontCharacter": "\\e001"

@@ -19,15 +19,15 @@ function invocation(root, platform = process.platform, arch = process.arch) {
   }
   if (platform === 'linux') {
     const command = ['/usr/bin/systemd-inhibit', '/bin/systemd-inhibit'].find(existsSync);
-    if (!command) throw new Error('systemd-inhibit is missing. Awake needs a systemd/logind Linux desktop.');
+    if (!command) throw new Error('systemd-inhibit is missing. Code Awake needs a systemd/logind Linux desktop.');
     return {
       command,
-      args: ['--what=sleep', '--mode=block', '--who=Awake', '--why=VS Code Awake is enabled',
+      args: ['--what=sleep', '--mode=block', '--who=Code Awake', '--why=Code Awake is enabled',
         '--no-ask-password', '/bin/sh', '-c', "printf 'AWAKE_READY\\n'; exec /bin/cat >/dev/null"],
       ready: true
     };
   }
-  throw new Error(`Awake does not support ${platform}. Use desktop VS Code on macOS, Windows, or Linux.`);
+  throw new Error(`Code Awake does not support ${platform}. Use desktop VS Code on macOS, Windows, or Linux.`);
 }
 
 /** Start a single pipe-bound helper, with bounded startup and shutdown.
@@ -49,7 +49,7 @@ function launch(spec, lost) {
     /** @type {() => void} */
     let finishExit;
     const exit = new Promise(resolveExit => { finishExit = () => resolveExit(undefined); });
-    const timer = setTimeout(() => fail(new Error('Sleep prevention did not start within 5 seconds. See Awake logs.')), 5000);
+    const timer = setTimeout(() => fail(new Error('Sleep prevention did not start within 5 seconds. See Code Awake logs.')), 5000);
     function cleanupTimers() { clearTimeout(timer); clearTimeout(grace); }
     /** @param {Error} error */
     function fail(error) {

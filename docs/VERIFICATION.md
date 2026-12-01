@@ -4,6 +4,8 @@
 
 Main [publish run 46523321732](https://github.com/purkayasta/awake/actions/runs/46523321732) failed during Marketplace OIDC exchange: vsce 4.0.0 omitted the required API version. The development fix pins vsce 4.1.0 and adds a mocked HTTP regression check for the versioned exchange. `npm run check` and all 28 Node tests passed locally outside the socket-restricted sandbox, with no skips. Dependency installation reported zero vulnerabilities.
 
+A later publish attempt reported that display name `Awake` was taken. The next candidate uses `Code Awake`; Marketplace acceptance remains unverified. The workflows also update checkout and setup-node to Node 24 based v5 actions to address the runner warnings. Local `npm run check` and all 28 Node tests passed outside the socket-restricted sandbox, with no skips. `npm run package` produced a VSIX with both Windows helpers and a manifest displaying `Code Awake`; its prepublish test run skipped 3 IPC tests inside the sandbox. Hosted CI for this candidate has not run.
+
 The workflow now creates a GitHub Release with the same CI VSIX only after Marketplace publishing succeeds. Mocked CLI tests cover revision selection, draft/upload/publication ordering, reruns and upload failure. Live OIDC authentication, GitHub Release creation and asset download remain unverified; no publication or release was performed locally. Earlier candidate/hardware evidence below retains its original scope.
 
 ## Current release candidate — 0.1.0, 2026-11-30

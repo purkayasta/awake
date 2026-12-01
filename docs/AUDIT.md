@@ -1,6 +1,6 @@
 # Source audit and code review — 2026-11-30
 
-What this repo does: Awake shares one local sleep-prevention toggle across VS Code windows in a profile. This review assumes one OS user with several windows, occasional owner crashes, and release jobs in GitHub Actions.
+What this repo does: Code Awake shares one local sleep-prevention toggle across VS Code windows in a profile. This review assumes one OS user with several windows, occasional owner crashes, and release jobs in GitHub Actions.
 
 Reviewed base: `0b9ea0a9f348193a21e0f37108adbed32916fe87`, followed by the local fixes described below on `development`. No commit, push, merge or publication was performed.
 

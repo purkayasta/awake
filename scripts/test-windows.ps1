@@ -21,7 +21,7 @@ function Start-Helper {
 function Assert-PowerRequest([bool]$expected) {
     $requests = & powercfg.exe /requests 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect power requests; run the helper smoke test in an elevated test terminal.' }
-    if (($requests -match 'awake-helper\.exe') -ne $expected) { throw "Unexpected Awake request presence: expected $expected" }
+    if (($requests -match 'awake-helper\.exe') -ne $expected) { throw "Unexpected Code Awake request presence: expected $expected" }
 }
 $p = Start-Helper
 try {
