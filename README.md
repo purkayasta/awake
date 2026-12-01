@@ -1,12 +1,15 @@
 # Awake
 
-### Step away. Keep your work going.
+![Awake icon](assets/icon.png)
 
-One click keeps your computer awake while VS Code is open. Your display can sleep. You can lock your screen. Your local work can carry on.
+**Keep your computer awake with one click in VS Code.**
 
-![Awake Off and On in the VS Code status bar](assets/status-bar.png)
+[![Marketplace downloads](https://vsmarketplacebadges.dev/downloads/pritompurkayasta.awake.svg)](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
+[![Marketplace rating](https://vsmarketplacebadges.dev/rating/pritompurkayasta.awake.svg)](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
 
-*Illustration; the real toggle follows your VS Code theme.*
+[Install Awake from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
+
+Run a build, download or local task while you step away. Awake prevents idle system sleep while it is On. Your display can still turn off, and you can still lock your screen.
 
 ## Click. Lock. Walk away.
 
@@ -41,7 +44,7 @@ Requires **VS Code 1.95+ on desktop**. With SSH, WSL, Dev Containers or desktop 
 
 If something goes wrong, hover over the toggle for details or run **Awake: Show Logs**.
 
-Version 0.1.0 is a release candidate. Hardware verification is still in progress; see the remaining release gates before relying on unattended operation. See [verification and release gates](https://github.com/purkayasta/awake/blob/development/docs/VERIFICATION.md).
+For current validation status, see [verification and release gates](https://github.com/purkayasta/awake/blob/development/docs/VERIFICATION.md).
 
 ---
 

@@ -5,6 +5,5 @@
 !LICENSE
 !src/**
 !assets/icon.png
-!assets/status-bar.png
 !native/bin/**
 !assets/awake-icons.ttf
