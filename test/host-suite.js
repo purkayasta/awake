@@ -8,7 +8,8 @@ const { execFileSync } = require('node:child_process');
 const { Coordinator, readOwner } = require('../src/coordinator');
 
 async function run() {
-  const extension = vscode.extensions.getExtension('purkayasta.awake');
+  const { publisher, name } = require('../package.json');
+  const extension = vscode.extensions.getExtension(`${publisher}.${name}`);
   assert.ok(extension, 'Awake must be discoverable');
   await extension.activate();
   assert.ok(process.env.AWAKE_TEST_RESULT);
