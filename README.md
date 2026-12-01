@@ -9,7 +9,7 @@
 
 [Install Awake from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
 
-Run a build, download or local task while you step away. Awake prevents idle system sleep while it is On. Your display can still turn off, and you can still lock your screen.
+Give your coding agent a task, turn Awake On, and step away. Awake prevents idle system sleep while VS Code is open, so local work can continue. Your display can still turn off, and you can still lock your screen.
 
 ## Click. Lock. Walk away.
 
