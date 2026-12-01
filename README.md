@@ -15,10 +15,10 @@ Give your coding agent a task, turn Awake On, and step away. Awake prevents idle
 
 Find **Awake** at the bottom right of VS Code.
 
-| You see | Click to… |
+| Status | What it means |
 | --- | --- |
-| **Awake: Off** | Keep the computer awake |
-| **Awake: On** | Allow normal sleep again |
+| **Awake: Off** | Normal system sleep is allowed. Click to turn Awake On. |
+| **Awake: On** | Idle system sleep is prevented. Click to turn Awake Off. |
 
 Prefer the keyboard? Open the Command Palette and run **Awake: Enable** or **Awake: Disable**.
 
