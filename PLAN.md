@@ -29,7 +29,7 @@
 
 ## Release and identity
 
-- Provisional display name Awake; package awake; ID purkayasta.awake. Publisher ownership and official Marketplace availability are unverified release blockers; do not silently rename.
+- Display name Awake; package awake; Marketplace publisher ID `pritompurkayasta` (from the configured Trusted Publishing entry). Confirm publisher ownership and extension availability before release.
 - Deliver VSIX, README, screenshots, MIT license, changelog, troubleshooting and publishing instructions. Only runtime files/assets/docs in VSIX.
 - Work on development; automatically publish after successful main push CI with Marketplace Trusted Publishing/OIDC, using the exact CI artifact. No long-lived publishing token. Configure trust for the exact repository/workflow and verify listing after release. This supersedes the earlier manual-release choice.
 - After Marketplace publication succeeds, automatically create a GitHub Release at that CI revision with the same universal VSIX available for download.

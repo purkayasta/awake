@@ -8,17 +8,19 @@ const vm = require('node:vm');
 
 test('host smoke test rejects missing or non-Off sessions before writing a pass marker', async () => {
   const source = fs.readFileSync(path.join(__dirname, 'host-suite.js'), 'utf8');
+  const { publisher, name } = require('../package.json');
   for (const ownerExists of [false, true]) {
     let written = false;
     const module = { exports: {} };
     const context = vm.createContext({ module, process: { env: { AWAKE_TEST_RESULT: '/isolated/smoke-result.json' } },
-      /** @param {string} name */
-      require(name) {
-        if (name === 'vscode') return { env: { appName: 'Code' }, commands: { executeCommand: async () => {} }, extensions: {
-          getExtension: () => ({ id: 'purkayasta.awake', activate: async () => {} })
+      /** @param {string} request */
+      require(request) {
+        if (request === 'vscode') return { env: { appName: 'Code' }, commands: { executeCommand: async () => {} }, extensions: {
+          /** @param {string} id */
+          getExtension: (id) => id === `${publisher}.${name}` ? { id, activate: async () => {} } : undefined
         } };
-        if (name === 'node:fs') return { writeFileSync() { written = true; } };
-        if (name === '../src/coordinator') return {
+        if (request === 'node:fs') return { writeFileSync() { written = true; } };
+        if (request === '../src/coordinator') return {
           readOwner: () => ownerExists ? {} : undefined,
           Coordinator: class {
             directory = '/isolated/session';
@@ -28,7 +30,7 @@ test('host smoke test rejects missing or non-Off sessions before writing a pass 
             async dispose() {}
           }
         };
-        return require(name);
+        return require(request);
       }
     });
     new vm.Script(source, { filename: 'host-suite.js' }).runInContext(context);

@@ -40,7 +40,7 @@ The scoped `@vscode/vsce` override pins `minimatch` 11.0.1 to address [GHSA-g3hv
 On macOS, run the existing host suite against the installed extension in an isolated profile:
 
 ```sh
-AWAKE_EXTENSION_PATH="$HOME/.vscode/extensions/purkayasta.awake-0.1.0" npm run test:host
+AWAKE_EXTENSION_PATH="$HOME/.vscode/extensions/pritompurkayasta.awake-0.1.0" npm run test:host
 ```
 
 Adjust the directory for the installed version/edition. The suite enables and disables Awake only in its isolated session; on macOS it also terminates that session's helper to verify failure reporting and retry. It requires the completion marker, not just exit code zero. GUI execution and local IPC need OS permission; sandbox skips are not passing integration results.
