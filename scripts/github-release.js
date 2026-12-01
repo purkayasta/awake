@@ -12,7 +12,7 @@ if (result.error) throw result.error;
 if (result.status !== 0 && result.status !== 1) throw new Error(result.stderr || 'Cannot inspect GitHub Release.');
 // Keep a new release hidden until its download is available.
 if (result.status === 1) {
-  gh(['release', 'create', tag, '--target', sha, '--title', `Awake ${version}`, '--generate-notes', '--draft']);
+  gh(['release', 'create', tag, '--target', sha, '--title', `Code Awake ${version}`, '--generate-notes', '--draft']);
 }
 const release = result.status === 0 ? JSON.parse(result.stdout) : { assets: [], isDraft: true };
 if (!release.assets.some(/** @param {{name: string}} asset */ asset => asset.name === 'awake.vsix')) {

@@ -10,7 +10,7 @@ const { Coordinator, readOwner } = require('../src/coordinator');
 async function run() {
   const { publisher, name } = require('../package.json');
   const extension = vscode.extensions.getExtension(`${publisher}.${name}`);
-  assert.ok(extension, 'Awake must be discoverable');
+  assert.ok(extension, 'Code Awake must be discoverable');
   await extension.activate();
   assert.ok(process.env.AWAKE_TEST_RESULT);
   const storage = path.join(path.dirname(process.env.AWAKE_TEST_RESULT), 'User', 'globalStorage', extension.id.toLowerCase());
@@ -27,11 +27,11 @@ async function run() {
     for (const name of ['toggle', 'enable', 'disable', 'showLogs']) assert.ok(commands.includes(`awake.${name}`));
     await vscode.commands.executeCommand('awake.disable');
     const { presentation } = require(path.join(extension.extensionPath, 'src/extension.js'));
-    assert.match(presentation({ phase: 'off', enabled: false }).text, /^\$\(awake-power\) Awake: Off$/);
-    assert.equal(presentation({ phase: 'on', enabled: true }).text, '$(awake-power) Awake: On');
+    assert.match(presentation({ phase: 'off', enabled: false }).text, /^\$\(awake-power\) Code Awake: Off$/);
+    assert.equal(presentation({ phase: 'on', enabled: true }).text, '$(awake-power) Code Awake: On');
     for (const phase of /** @type {const} */ (['starting', 'stopping', 'error'])) {
       const view = presentation({ phase, enabled: phase === 'starting', error: 'Helper unavailable' });
-      assert.equal(view.text, '$(awake-power) Awake: Off');
+      assert.equal(view.text, '$(awake-power) Code Awake: Off');
       if (phase === 'error') assert.match(view.tooltip, /Helper unavailable/);
     }
     assert.match(presentation({ phase: 'on', enabled: true }).tooltip, /display may turn off and lock/);

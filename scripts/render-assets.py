@@ -36,7 +36,7 @@ for x,name,on in [(24,'OFF',False),(544,'ON',True)]:
     d.text((x,22),name,font=label,fill='#b9bdc4')
     d.rectangle((x,66,x+470,116),fill='#007acc')
     d.text((x+15,77),'\ue001',font=power_font,fill='white')
-    d.text((x+52,78),'Awake: '+('On' if on else 'Off'),font=text,fill='white')
+    d.text((x+52,78),'Code Awake: '+('On' if on else 'Off'),font=text,fill='white')
     d.text((x,140),'Click to '+('allow sleep' if on else 'keep your computer awake'),font=label,fill='#d4d4d4')
 meta=PngImagePlugin.PngInfo();meta.add_text('Source','Illustrative status-bar preview authored in scripts/render-assets.py; not an application screenshot')
 preview.save(ROOT/'assets/status-bar.png',pnginfo=meta)

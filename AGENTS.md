@@ -24,7 +24,7 @@
 
 - Use `12936435+purkayasta@users.noreply.github.com` for both author and committer email with per-command Git overrides; preserve global settings.
 - Do not use force options or force pushes.
-- Work on `development`; `main` is the release branch. CI runs automatically on pushes and pull requests.
+- Work on `development`; `main` is the release branch. CI runs on pull requests and pushes to `main`.
 - The user authorized automatic Marketplace publishing after successful push CI on `main`. `publish.yml` must use that run's artifact and exact source revision; never publish from development, pull requests, failed CI or another repository.
 - Follow `docs/PUBLISHING.md`; verify identity, trusted publishing and platform release gates before merging release changes to `main`.
 - Keep the Marketplace README concise; developer and verification details belong in `docs/`.

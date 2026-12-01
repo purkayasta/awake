@@ -21,7 +21,7 @@ function privateDirectory(directory) {
   catch (error) { if (!isCode(error, 'EEXIST')) throw error; }
   const stat = fs.lstatSync(directory);
   if (!stat.isDirectory() || stat.isSymbolicLink() || (process.getuid && stat.uid !== process.getuid())) {
-    throw new Error('Awake session directory is not owned by this user or is not a real directory.');
+    throw new Error('Code Awake session directory is not owned by this user or is not a real directory.');
   }
   if (process.platform !== 'win32') fs.chmodSync(directory, 0o700);
 }
@@ -38,14 +38,14 @@ function readOwner(directory) {
   try {
     const filename = path.join(directory, 'owner.json');
     const stat = fs.lstatSync(filename);
-    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 2048) throw new Error('Invalid Awake owner file.');
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 2048) throw new Error('Invalid Code Awake owner file.');
     const owner = JSON.parse(fs.readFileSync(filename, 'utf8'));
     if (!Number.isSafeInteger(owner.pid) || owner.pid <= 0 || !/^[a-f0-9]{64}$/.test(owner.token)) {
-      throw new Error('Invalid Awake owner metadata. Close VS Code and remove the Awake session directory.');
+      throw new Error('Invalid Code Awake owner metadata. Close VS Code and remove the Code Awake session directory.');
     }
     const expected = process.platform === 'win32'
       ? `\\\\.\\pipe\\vscode-awake-${owner.token}` : path.join(directory, 'socket');
-    if (owner.endpoint !== expected) throw new Error('Invalid Awake IPC endpoint.');
+    if (owner.endpoint !== expected) throw new Error('Invalid Code Awake IPC endpoint.');
     return owner;
   } catch (error) {
     if (isCode(error, 'ENOENT')) return undefined;
@@ -173,7 +173,7 @@ class Coordinator {
     return this.connecting;
   }
   async reconnect() {
-    let lastError = new Error('Awake coordinator is unavailable.');
+    let lastError = new Error('Code Awake coordinator is unavailable.');
     for (let attempt = 0; attempt < 40 && !this.disposed; attempt++) {
       try {
         let owner = readOwner(this.directory);
@@ -219,7 +219,7 @@ class Coordinator {
     return new Promise((resolve, reject) => {
       const socket = net.createConnection(owner.endpoint);
       let connected = false;
-      const timeout = setTimeout(() => socket.destroy(new Error('Awake IPC handshake timed out.')), 1000);
+      const timeout = setTimeout(() => socket.destroy(new Error('Code Awake IPC handshake timed out.')), 1000);
       socket.on('error', error => { if (!connected) reject(error); else this.log(`IPC: ${error.message}`); });
       socket.once('connect', () => {
         if (this.disposed) { socket.destroy(); return; }
@@ -241,13 +241,13 @@ class Coordinator {
           this.pending.delete(message.id);
           if (message.error) request.reject(new Error(String(message.error)));
           else request.resolve();
-        } else { socket.destroy(new Error('Invalid Awake IPC response.')); }
+        } else { socket.destroy(new Error('Invalid Code Awake IPC response.')); }
       });
       socket.once('close', () => {
         clearTimeout(timeout);
-        if (!connected) { reject(new Error('Awake IPC connection closed.')); return; }
+        if (!connected) { reject(new Error('Code Awake IPC connection closed.')); return; }
         if (this.socket === socket) this.socket = undefined;
-        this.rejectPending(new Error('Awake coordinator disconnected. Retry the command after reconnection.'));
+        this.rejectPending(new Error('Code Awake coordinator disconnected. Retry the command after reconnection.'));
         if (!this.disposed) {
           this.changed({ phase: 'starting', enabled: this.resume });
           // Let an in-flight attach finish before electing a replacement.
@@ -265,13 +265,13 @@ class Coordinator {
   }
   /** @param {'toggle'|'set'} type @param {boolean} [enabled] */
   async command(type, enabled) {
-    if (this.disposed) throw new Error('Awake has stopped.');
+    if (this.disposed) throw new Error('Code Awake has stopped.');
     if (!this.socket) await this.connect();
-    if (!this.socket) throw new Error('Awake coordinator is unavailable.');
+    if (!this.socket) throw new Error('Code Awake coordinator is unavailable.');
     const socket = this.socket;
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error('Awake command timed out. Check logs before retrying.')); }, 10000);
+      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error('Code Awake command timed out. Check logs before retrying.')); }, 10000);
       this.pending.set(id, { resolve: () => resolve(undefined), reject, timer });
       send(socket, { type, id, ...(type === 'set' ? { enabled } : {}) });
     });
@@ -283,7 +283,7 @@ class Coordinator {
   }
   async dispose() {
     this.disposed = true;
-    this.rejectPending(new Error('Awake has stopped.'));
+    this.rejectPending(new Error('Code Awake has stopped.'));
     this.socket?.destroy();
     await this.connecting?.catch(error => this.log(String(error)));
     if (this.host) await this.host.close();

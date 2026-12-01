@@ -35,7 +35,7 @@ test('GitHub Release uses the CI revision and uploads before publishing', () => 
   const check = run(null);
   check.execute();
   assert.deepEqual(check.calls, [
-    ['release', 'create', 'v0.1.0', '--target', 'a'.repeat(40), '--title', 'Awake 0.1.0', '--generate-notes', '--draft'],
+    ['release', 'create', 'v0.1.0', '--target', 'a'.repeat(40), '--title', 'Code Awake 0.1.0', '--generate-notes', '--draft'],
     ['release', 'upload', 'v0.1.0', 'artifacts/awake.vsix'],
     ['release', 'edit', 'v0.1.0', '--draft=false']
   ]);

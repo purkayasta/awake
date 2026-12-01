@@ -1,4 +1,4 @@
-# Publishing Awake
+# Publishing Code Awake
 
 Work on `development`. Merge reviewed release changes into `main`; successful main CI triggers Marketplace publishing automatically. This replaces the earlier manual-release setup. The trigger takes effect after `publish.yml` is merged into `main`; merging a release can therefore publish automatically.
 
@@ -24,7 +24,7 @@ The public [repository](https://github.com/purkayasta/awake) and its About descr
 
 Development pushes, pull requests, failed CI and tags do not publish. Failed Marketplace publishing also prevents GitHub Release creation. The workflow needs `actions: read` to download the artifact, `id-token: write` for Marketplace authentication, and job-scoped `contents: write` to create the release/tag and upload the VSIX.
 
-The first main publication attempt ([run 46523321732](https://github.com/purkayasta/awake/actions/runs/46523321732)) failed during OIDC exchange because vsce 4.0.0 omitted the Marketplace API version. The development fix pins vsce 4.1.0, whose exchange includes `api-version=7.2-preview.1`; live authentication still needs a successful main publish run.
+The first main publication attempt ([run 46523321732](https://github.com/purkayasta/awake/actions/runs/46523321732)) failed during OIDC exchange because vsce 4.0.0 omitted the Marketplace API version. The development fix pins vsce 4.1.0, whose exchange includes `api-version=7.2-preview.1`. A later publish attempt reported that the display name `Awake` was taken, so the next candidate uses `Code Awake` while retaining extension ID `pritompurkayasta.awake`. Live authentication and name acceptance still need a successful main publish run.
 
 CI rewrites README links and images using the manifest's repository metadata. The native Windows helper is not code-signed by this workflow; Marketplace publication is not Authenticode signing.
 
