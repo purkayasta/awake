@@ -6,6 +6,8 @@
 
 [![Marketplace downloads](https://vsmarketplacebadges.dev/downloads/pritompurkayasta.awake.svg)](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
 [![Marketplace rating](https://vsmarketplacebadges.dev/rating/pritompurkayasta.awake.svg)](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
+[![Marketplace downloads](https://vsmarketplacebadges.dev/downloads/pritompurkayasta.awake.svg)](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
+[![Marketplace rating](https://vsmarketplacebadges.dev/rating/pritompurkayasta.awake.svg)](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
 
 [Install Code Awake from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pritompurkayasta.awake)
 
@@ -15,6 +17,7 @@ Give your coding agent a task, turn Code Awake On, and step away. Code Awake pre
 
 Find **Code Awake** at the bottom right of VS Code.
 
+| Status | What it means |
 | Status | What it means |
 | --- | --- |
 | **Code Awake: Off** | Normal system sleep is allowed. Click to turn Code Awake On. |
@@ -44,6 +47,7 @@ Requires **VS Code 1.95+ on desktop**. With SSH, WSL, Dev Containers or desktop 
 
 If something goes wrong, hover over the toggle for details or run **Code Awake: Show Logs**.
 
+For current validation status, see [verification and release gates](https://github.com/purkayasta/awake/blob/development/docs/VERIFICATION.md).
 For current validation status, see [verification and release gates](https://github.com/purkayasta/awake/blob/development/docs/VERIFICATION.md).
 
 ---
